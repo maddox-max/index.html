@@ -1,0 +1,117 @@
+/* UBGHub Style Base */
+
+:root {
+    --primary: #5865f2; /* Discord-ish Blue */
+    --bg-dark: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #ffffff;
+    --accent: #00ff88;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Header & Title */
+h1 {
+    font-size: 3rem;
+    margin-top: 40px;
+    text-shadow: 0 0 10px var(--primary);
+}
+
+/* The Grid for Games/Proxies */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 25px;
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Individual Cards */
+.card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid transparent;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(88, 101, 242, 0.4);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Tab Cloaking / Full Screen Iframe */
+#content-frame {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: none;
+    background: #000;
+}
+
+/* Buttons */
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    filter: brightness(1.2);
+}
+<script>
+function launchProx() {
+    // 1. Get the URL you want to hide (your proxy or game link)
+    var url = window.location.href; 
+
+    // 2. Create a new "about:blank" window
+    var win = window.open();
+    win.document.body.style.margin = '0';
+    win.document.body.style.height = '100vh';
+
+    // 3. Create an iframe that fills the entire new window
+    var iframe = win.document.createElement('iframe');
+    iframe.style.border = 'none';
+    iframe.style.width = '100%';
+    iframe.style.height = '100%';
+    iframe.style.margin = '0';
+    iframe.src = url;
+
+    // 4. Add the iframe to the new window
+    win.document.body.appendChild(iframe);
+
+    // 5. Change the Tab Title and Icon (Cloaking)
+    win.document.title = "Google Drive"; 
+    var link = win.document.createElement('link');
+    link.rel = 'icon';
+    link.href = 'https://gstatic.com';
+    win.document.head.appendChild(link);
+
+    // 6. Redirect the original "shady" tab to a safe site (like Google)
+    window.location.replace("https://google.com");
+}
